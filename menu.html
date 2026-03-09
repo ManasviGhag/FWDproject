@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brew Haven | Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1 class="logo">Brew Haven</h1>
+</header>
+
+<section class="menu-page">
+    <h2>Our Menu</h2>
+
+    <div class="menu-layout">
+
+        <!-- LEFT SIDE MENU -->
+        <div class="menu-grid">
+
+            <!-- Espresso -->
+            <div class="menu-card">
+                <img src="images/coffee4.jpg" alt="Espresso">
+                <div class="menu-info">
+                    <h3>Espresso</h3>
+                    <p>Rich and bold single shot espresso.</p>
+                    <span>₹150</span>
+                    <button class="add-btn" data-name="Espresso" data-price="150">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Latte -->
+            <div class="menu-card">
+                <img src="images/coffee1.jpg" alt="Latte">
+                <div class="menu-info">
+                    <h3>Latte</h3>
+                    <p>Smooth espresso with steamed milk.</p>
+                    <span>₹180</span>
+                    <button class="add-btn" data-name="Latte" data-price="180">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mocha -->
+            <div class="menu-card">
+                <img src="images/coffee2.jpg" alt="Mocha">
+                <div class="menu-info">
+                    <h3>Mocha</h3>
+                    <p>Chocolate + espresso = perfection.</p>
+                    <span>₹200</span>
+                    <button class="add-btn" data-name="Mocha" data-price="200">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Caramel Latte -->
+            <div class="menu-card">
+                <img src="images/coffee3.jpg" alt="Caramel Latte">
+                <div class="menu-info">
+                    <h3>Caramel Latte</h3>
+                    <p>Sweet caramel blended with espresso.</p>
+                    <span>₹220</span>
+                    <button class="add-btn" data-name="Caramel Latte" data-price="220">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cappuccino -->
+            <div class="menu-card">
+                <img src="images/coffee.jpg" alt="Cappuccino">
+                <div class="menu-info">
+                    <h3>Cappuccino</h3>
+                    <p>Espresso topped with thick milk foam.</p>
+                    <span>₹190</span>
+                    <button class="add-btn" data-name="Cappuccino" data-price="190">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Americano -->
+            <div class="menu-card">
+                <img src="images/coffee1.jpg" alt="Americano">
+                <div class="menu-info">
+                    <h3>Americano</h3>
+                    <p>Smooth espresso diluted with hot water.</p>
+                    <span>₹160</span>
+                    <button class="add-btn" data-name="Americano" data-price="160">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE CART -->
+        <div class="mini-cart">
+            <h3>Your Cart 🛒</h3>
+            <div id="mini-cart-items"></div>
+            <p id="mini-total">Total: ₹0</p>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+let cart = [];
+
+let buttons = document.querySelectorAll(".add-btn");
+
+buttons.forEach(button => {
+    button.addEventListener("click", function() {
+
+        let name = this.dataset.name;
+        let price = parseInt(this.dataset.price);
+
+        cart.push({ name, price });
+
+        updateMiniCart();
+    });
+});
+
+function updateMiniCart() {
+    let container = document.getElementById("mini-cart-items");
+    let totalElement = document.getElementById("mini-total");
+
+    container.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+        let p = document.createElement("p");
+        p.style.display = "flex";
+        p.style.justifyContent = "space-between";
+        p.innerHTML = `<span>${item.name}</span> <span>₹${item.price}</span>`;
+        container.appendChild(p);
+        total += item.price;
+    });
+
+    totalElement.innerText = "Total: ₹" + total;
+}
+</script>
+
+</body>
+</html>
